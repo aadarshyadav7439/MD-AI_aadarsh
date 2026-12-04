@@ -14,7 +14,8 @@ export function createGeminiClient({ apiKey, model, fallbackModel }, { fetchImpl
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) {
-      const error = new Error(`Gemini ${modelName} returned HTTP ${response.status}`);
+      const detail = (await response.json().catch(() => null))?.error?.message ?? '';
+      const error = new Error(`Gemini ${modelName} returned HTTP ${response.status}: ${detail}`);
       error.status = response.status;
       throw error;
     }
