@@ -18,8 +18,8 @@ Run on a real MongoDB 8 server (`TEST_MONGODB_URI=... npm test`, or a temporary 
 - Microphone permission denied (simulated): guidance shown
 
 ## Manual checks still to do before submitting
-- [ ] `npm run check:ai` with a real key
-- [ ] Real voice answer in Chrome, transcript is accurate
-- [ ] Question is audible; "Repeat question" works
-- [ ] Block the microphone in browser settings and confirm the message
-- [ ] Full interview on the deployed URL in a private window, and on a phone
+- [ yes] `npm run check:ai` with a real key
+- [ pass] Real voice answer in Chrome, transcript is accurate
+- [ pass] Question is audible; "Repeat question" works
+- [ pass] Block the microphone in browser settings and confirm the message
+- [ pass] Full interview on the deployed URL in a private window, and on a phone
