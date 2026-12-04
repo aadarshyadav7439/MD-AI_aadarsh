@@ -13,14 +13,16 @@ function shuffle(list, random) {
   return copy;
 }
 
-// Picks one question per topic in turn, so every selected topic is covered fairly.
+// Takes one question per topic in turn. Other difficulty levels only fill places left over.
 export function fromMockBank({ topics, difficulty, count }, random = Math.random) {
-  const queues = topics.map((topic) =>
-    shuffle(QUESTION_BANK.filter((q) => q.topic === topic && q.difficulty === difficulty), random));
   const picked = [];
-  while (picked.length < count && queues.some((q) => q.length)) {
-    for (const queue of queues) {
-      if (picked.length < count && queue.length) picked.push(queue.shift());
+  for (const wanted of [(d) => d === difficulty, (d) => d !== difficulty]) {
+    const queues = topics.map((topic) =>
+      shuffle(QUESTION_BANK.filter((q) => q.topic === topic && wanted(q.difficulty)), random));
+    while (picked.length < count && queues.some((q) => q.length)) {
+      for (const queue of queues) {
+        if (picked.length < count && queue.length) picked.push(queue.shift());
+      }
     }
   }
   return picked;
